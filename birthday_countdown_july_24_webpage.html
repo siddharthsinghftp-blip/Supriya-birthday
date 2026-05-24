@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Countdown</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff4e50, #fc913a, #f9d423);
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      max-width: 600px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: rgba(255,255,255,0.18);
+      padding: 20px;
+      border-radius: 18px;
+      min-width: 100px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 2.4rem;
+      font-weight: bold;
+    }
+
+    .label {
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .birthday-message {
+      font-size: 2.2rem;
+      font-weight: bold;
+      display: none;
+      margin-top: 20px;
+      animation: pop 1s infinite alternate;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.08);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎂 Birthday Countdown 🎉</h1>
+    <p>24 July तक कितना समय बचा है</p>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <span id="days">0</span>
+        <div class="label">Days</div>
+      </div>
+
+      <div class="time-box">
+        <span id="hours">0</span>
+        <div class="label">Hours</div>
+      </div>
+
+      <div class="time-box">
+        <span id="minutes">0</span>
+        <div class="label">Minutes</div>
+      </div>
+
+      <div class="time-box">
+        <span id="seconds">0</span>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <div class="birthday-message" id="birthdayMessage">
+      🎉 Happy Birthday 🎂
+    </div>
+
+    <div class="footer">
+      Made with ❤️ for your special day
+    </div>
+  </div>
+
+  <script>
+    const currentYear = new Date().getFullYear();
+    let birthdayDate = new Date(`July 24, ${currentYear} 00:00:00`).getTime();
+
+    if (new Date().getTime() > birthdayDate) {
+      birthdayDate = new Date(`July 24, ${currentYear + 1} 00:00:00`).getTime();
+    }
+
+    const countdown = () => {
+      const now = new Date().getTime();
+      const distance = birthdayDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = hours;
+      document.getElementById('minutes').innerText = minutes;
+      document.getElementById('seconds').innerText = seconds;
+
+      if (distance < 0) {
+        clearInterval(interval);
+        document.getElementById('countdown').style.display = 'none';
+        document.getElementById('birthdayMessage').style.display = 'block';
+      }
+    };
+
+    countdown();
+    const interval = setInterval(countdown, 1000);
+  </script>
+</body>
+</html>
